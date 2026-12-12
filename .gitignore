@@ -1,0 +1,4 @@
+backups/*.zip
+reports/*.txt
+papers/inbox/*.pdf
+papers/organized/*/
