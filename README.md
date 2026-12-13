@@ -1,7 +1,81 @@
-# PaperFlow — Research Paper Workflow Automation System
+<p align="center">
+  <img src="docs/banner.svg" alt="PaperFlow banner" width="100%">
+</p>
 
-> A Bash-only, command-line project for **CSE 210: Operating Systems Lab** (Bash Project Assignment: Linux System Administration Toolkit).
-> Platform: Ubuntu Linux on WSL 2 · Language: Bash · No other programming language is used.
+<h1 align="center">PaperFlow</h1>
+
+<p align="center">
+  <b>Research Paper Workflow Automation System</b><br>
+  A Bash-only Linux toolkit for <b>CSE 210: Operating Systems Lab</b> (Linux System Administration Toolkit)
+</p>
+
+<p align="center">
+  <img alt="Language: Bash" src="https://img.shields.io/badge/Language-Bash-4EAA25?logo=gnubash&logoColor=white">
+  <img alt="Platform: Ubuntu / WSL 2" src="https://img.shields.io/badge/Platform-Ubuntu%20%7C%20WSL%202-E95420?logo=ubuntu&logoColor=white">
+  <img alt="Tests: 94 passing" src="https://img.shields.io/badge/Tests-94%20passing-brightgreen">
+  <img alt="Course: CSE 210" src="https://img.shields.io/badge/Course-CSE%20210-2563eb">
+  <img alt="Team of 4" src="https://img.shields.io/badge/BUBT-Team%20of%204-f59e0b">
+</p>
+
+<p align="center">
+  <a href="#-quick-start">Quick Start</a> ·
+  <a href="#8-feature-descriptions">Features</a> ·
+  <a href="#13-sample-terminal-outputs">Sample Outputs</a> ·
+  <a href="#12-testing-procedures">Testing</a> ·
+  <a href="#16-group-member-information">Team</a> ·
+  <a href="docs/">Docs</a>
+</p>
+
+---
+
+## ✨ At a Glance
+
+PaperFlow keeps your academic PDFs under control from one colourful terminal menu.
+
+| 📂 Organize | 🔍 Scan | 🧬 Duplicates |
+|:---|:---|:---|
+| Move PDFs into topic folders. Spaces handled, nothing overwritten. | List every PDF with size and location, with totals and saved reports. | Find identical files by SHA-256 content hash. Nothing is deleted. |
+
+| 💾 Backup | 📊 Monitor | 📝 Logs |
+|:---|:---|:---|
+| Timestamped ZIP backups, verified, never overwritten. | CPU, memory, uptime, disk and top processes. | Every action recorded in `logs/activity.log`. |
+
+## 🚀 Quick Start
+
+```bash
+sudo apt install -y zip unzip        # one-time setup (Ubuntu / WSL 2)
+cd ~/PaperFlow
+chmod +x main.sh launch.sh scripts/*.sh tests/*.sh
+bash tests/create_sample_pdfs.sh     # optional: dummy PDFs for a demo
+./main.sh                            # start PaperFlow
+```
+
+> [!TIP]
+> Run `./launch.sh` to open PaperFlow in its own dedicated terminal window, and `bash tests/run_tests.sh` to run the 94 automated checks.
+
+## 📑 Table of Contents
+
+1. 📘 [Project Introduction](#1-project-introduction)
+2. 🎯 [Project Objectives](#2-project-objectives)
+3. ❓ [Problem Statement](#3-problem-statement)
+4. 💡 [Proposed Solution](#4-proposed-solution)
+5. 🧰 [Technologies Used](#5-technologies-used)
+6. 🖥️ [System Requirements](#6-system-requirements)
+7. 🗂️ [Project Directory Structure](#7-project-directory-structure)
+8. ⚙️ [Feature Descriptions](#8-feature-descriptions)
+9. 🧠 [Operating Systems Concepts Demonstrated](#9-operating-systems-concepts-demonstrated)
+10. 📥 [Installation Instructions (Ubuntu on WSL 2)](#10-installation-instructions-ubuntu-on-wsl-2)
+11. ▶️ [Execution Instructions](#11-execution-instructions)
+12. 🧪 [Testing Procedures](#12-testing-procedures)
+13. 🖨️ [Sample Terminal Outputs](#13-sample-terminal-outputs)
+14. ⚠️ [Limitations](#14-limitations)
+15. 🔭 [Future Improvements](#15-future-improvements)
+16. 👥 [Group Member Information](#16-group-member-information)
+17. 📚 [Additional Documents](#17-additional-documents)
+18. 🐙 [GitHub Repository and Course Requirements (CSE 210)](#18-github-repository-and-course-requirements-cse-210)
+19. 🤖 [AI Assistance](#19-ai-assistance)
+
+---
 
 ## 1. Project Introduction
 
@@ -133,12 +207,14 @@ A longer explanation is in [`docs/OS_CONCEPTS.md`](docs/OS_CONCEPTS.md).
    sudo apt update
    sudo apt install -y zip unzip
    ```
-3. Copy the project into your **Linux home directory** (not `/mnt/c/...`, where Linux permissions do not work properly):
+3. Copy the project into your **Linux home directory**:
    ```bash
    cd ~
    unzip /mnt/c/Users/<YourWindowsName>/Downloads/PaperFlow.zip
    cd PaperFlow
    ```
+   > [!WARNING]
+   > Do not keep the project under `/mnt/c/...`. Linux permissions (`chmod`) do not work there and Windows line endings can break the scripts.
 4. Make the scripts executable:
    ```bash
    chmod +x main.sh scripts/*.sh tests/*.sh
@@ -197,9 +273,11 @@ again on your own WSL 2 machine before the evaluation.
 
 ## 13. Sample Terminal Outputs
 
-All outputs below were produced by actually running the scripts (colours turned off with `NO_COLOR=1`).
+All outputs below were produced by actually running the scripts (colours turned off with `NO_COLOR=1`). Click a title to expand it.
 
-**Main menu**
+<details open>
+<summary><b>Main menu</b></summary>
+
 ```
 ========================================
               PAPERFLOW
@@ -220,7 +298,11 @@ All outputs below were produced by actually running the scripts (colours turned 
 Select an option:
 ```
 
-**Organize papers** (`./scripts/organize.sh "Machine Learning" "Machine Learning Basics.pdf"` and a second topic)
+</details>
+
+<details open>
+<summary><b>Organize papers</b> <i>(<code>./scripts/organize.sh "Machine Learning" "Machine Learning Basics.pdf"</code>, then a second topic)</i></summary>
+
 ```
 == ORGANIZE RESEARCH PAPERS ==
 
@@ -235,7 +317,11 @@ Select an option:
 [INFO] Summary: 2 file(s) moved to papers/organized/Neural_Networks, 0 failed.
 ```
 
-**Name clash — existing file is not overwritten**
+</details>
+
+<details>
+<summary><b>Name clash:</b> <i>an existing file is not overwritten</i></summary>
+
 ```
 == ORGANIZE RESEARCH PAPERS ==
 
@@ -245,12 +331,20 @@ Select an option:
 [INFO] Summary: 1 file(s) moved to papers/organized/Neural_Networks, 0 failed.
 ```
 
-**Empty inbox**
+</details>
+
+<details>
+<summary><b>Empty inbox</b></summary>
+
 ```
 [WARN] The inbox is empty. Copy PDF files into papers/inbox/ and try again.
 ```
 
-**Scan PDF files**
+</details>
+
+<details>
+<summary><b>Scan PDF files</b></summary>
+
 ```
 == PDF FILE SCANNER ==
 PaperFlow - PDF Scan Report
@@ -283,7 +377,11 @@ SUMMARY
 [ OK ] Report saved to reports/scan_report_20261129_124531.txt
 ```
 
-**Detect duplicates**
+</details>
+
+<details>
+<summary><b>Detect duplicates</b></summary>
+
 ```
 == DUPLICATE PAPER DETECTOR ==
 [INFO] Hashing 5 file(s) with SHA-256 ...
@@ -310,7 +408,11 @@ copies yourself, for example:  rm -- "papers/inbox/<file>.pdf"
 [ OK ] Report saved to reports/duplicates_20261129_124531.txt
 ```
 
-**Create backup**
+</details>
+
+<details>
+<summary><b>Create backup</b></summary>
+
 ```
 == BACKUP SYSTEM ==
 [INFO] Source     : papers/  (5 file(s))
@@ -322,7 +424,11 @@ Most recent backups:
   paperflow_backup_20261129_124531.zip
 ```
 
-**Monitor system resources** (first part of the output; values depend on the machine)
+</details>
+
+<details>
+<summary><b>Monitor system resources</b> <i>first part of the output; values depend on the machine</i></summary>
+
 ```
 == SYSTEM RESOURCE MONITOR ==
 
@@ -374,7 +480,11 @@ Most recent backups:
         2     0 root          0.0  0.0 S    kthreadd
 ```
 
-**Missing optional utilities** (`PAPERFLOW_SIMULATE_MISSING="free uptime"`)
+</details>
+
+<details>
+<summary><b>Missing optional utilities</b> <i><code>PAPERFLOW_SIMULATE_MISSING="free uptime"</code></i></summary>
+
 ```
 [WARN] 'uptime' is not available - reading /proc/uptime instead.
   Up for:            0 hour(s), 3 minute(s)
@@ -397,7 +507,11 @@ Most recent backups:
   Filesystem      Size  Used Avail Use% Mounted on
 ```
 
-**View activity logs** (menu option 6, last 6 entries)
+</details>
+
+<details>
+<summary><b>View activity logs</b> <i>menu option 6, last 6 entries</i></summary>
+
 ```
 == ACTIVITY LOG ==  (logs/activity.log)
 Total log entries: 11
@@ -410,11 +524,17 @@ Total log entries: 11
   6  2026-11-29 12:45:33 | SYSTEM    | PaperFlow started (PID 3461)
 ```
 
-**Invalid menu input and exit confirmation**
+</details>
+
+<details>
+<summary><b>Invalid menu input and exit confirmation</b></summary>
+
 ```
 [ERROR] Invalid option 'abc'. Please type a number from 1 to 8.
 [ OK ] Thank you for using PaperFlow. Goodbye!
 ```
+
+</details>
 
 ## 14. Limitations
 
@@ -478,3 +598,12 @@ University: Bangladesh University of Business and Technology (BUBT) · Course: C
 The initial code structure was generated with Claude (AI), which the course instructor allowed.
 The team reviewed, ran, tested and modified the code, and each member's actual contribution is
 listed in the report.
+
+---
+
+<p align="center">
+  Built with Bash for <b>CSE 210: Operating Systems Lab</b> · Bangladesh University of Business and Technology (BUBT)<br>
+  Team Leader <a href="https://github.com/mdshihabhossain726">Md. Shihab Hossain</a> ·
+  Srabone Jahan Joita · Md. Solaiman Badsha · Md. Soriful Islam Samir<br>
+  Course teacher: Sumit Alam Khan, Lecturer, Department of CSE
+</p>
