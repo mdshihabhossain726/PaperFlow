@@ -567,18 +567,7 @@ Total log entries: 11
 
 University: Bangladesh University of Business and Technology (BUBT) · Course: CSE 210 Operating Systems Lab · Intake 55, Section 7 · Course teacher: Sumit Alam Khan, Lecturer, Department of CSE
 
-## 17. Additional Documents
-
-| Document | Contents |
-|---|---|
-| [`docs/OS_CONCEPTS.md`](docs/OS_CONCEPTS.md) | Explanation of every OS concept with code references |
-| [`docs/REPORT_OUTLINE.md`](docs/REPORT_OUTLINE.md) | Chapter-by-chapter outline of the project report |
-| [`docs/VIVA_QUESTIONS.md`](docs/VIVA_QUESTIONS.md) | 25 viva questions with short answers |
-| [`docs/TESTING.md`](docs/TESTING.md) | Test cases, expected outputs and the recorded test run |
-| [`docs/DEMO_GUIDE.md`](docs/DEMO_GUIDE.md) | Step-by-step demonstration script (about 8 minutes) |
-| [`docs/VERIFICATION_CHECKLIST.md`](docs/VERIFICATION_CHECKLIST.md) | Final submission checklist |
-
-## 18. GitHub Repository and Course Requirements (CSE 210)
+## 17. GitHub Repository and Course Requirements (CSE 210)
 
 **Repository URL:** https://github.com/mdshihabhossain726/PaperFlow
 
@@ -590,7 +579,7 @@ University: Bangladesh University of Business and Technology (BUBT) · Course: C
 | Explanation of directory structure | Section 7 |
 | Configuration / sample input files | `samples/sample_papers/` (no configuration file is needed) |
 | Project proposal | [`docs/PROPOSAL.md`](docs/PROPOSAL.md) |
-| Project report (PDF) | `docs/PaperFlow_Report.pdf` (screenshots added before submission) |
+| Project report (PDF) | `docs/PaperFlow_Report.pdf` |
 | Meaningful commits by every member | Each member commits and pushes their own part from their own GitHub account |
 
 
