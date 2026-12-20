@@ -593,11 +593,6 @@ University: Bangladesh University of Business and Technology (BUBT) · Course: C
 | Project report (PDF) | `docs/PaperFlow_Report.pdf` (screenshots added before submission) |
 | Meaningful commits by every member | Each member commits and pushes their own part from their own GitHub account |
 
-## 19. AI Assistance
-
-The initial code structure was generated with Claude (AI), which the course instructor allowed.
-The team reviewed, ran, tested and modified the code, and each member's actual contribution is
-listed in the report.
 
 ---
 
