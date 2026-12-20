@@ -71,9 +71,7 @@ bash tests/create_sample_pdfs.sh     # optional: dummy PDFs for a demo
 14. ⚠️ [Limitations](#14-limitations)
 15. 🔭 [Future Improvements](#15-future-improvements)
 16. 👥 [Group Member Information](#16-group-member-information)
-17. 📚 [Additional Documents](#17-additional-documents)
-18. 🐙 [GitHub Repository and Course Requirements (CSE 210)](#18-github-repository-and-course-requirements-cse-210)
-19. 🤖 [AI Assistance](#19-ai-assistance)
+17. 🐙 [GitHub Repository and Course Requirements (CSE 210)](#18-github-repository-and-course-requirements-cse-210)
 
 ---
 
